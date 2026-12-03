@@ -1,4 +1,4 @@
-// The subset of the Semantik manifest schema that the client adapters need.
+// The subset of the CheckRail manifest schema that the client adapters need.
 // The full schema — bundles, skill pack references, validation — lives in the
 // private control-plane repository and is deliberately not published here.
 

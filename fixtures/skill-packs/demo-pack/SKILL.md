@@ -7,7 +7,7 @@ description: >
 
 # Demo pack
 
-This skill exists only to validate directory-tree materialization for the Semantik platform spike.
+This skill exists only to validate directory-tree materialization for the CheckRail platform spike.
 
 ## Steps
 

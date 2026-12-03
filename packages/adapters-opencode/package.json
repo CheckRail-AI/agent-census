@@ -1,5 +1,5 @@
 {
-  "name": "@semantik-tech/adapters-opencode",
+  "name": "@checkrail-tech/adapters-opencode",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -9,7 +9,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@semantik-tech/adapters-shared": "0.1.0",
-    "@semantik-tech/manifest-schema": "0.1.0"
+    "@checkrail-tech/adapters-shared": "0.1.0",
+    "@checkrail-tech/manifest-schema": "0.1.0"
   }
 }

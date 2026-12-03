@@ -11,7 +11,7 @@ import {
   type NativePathsContent,
   type RenderContext,
   type WritePlan,
-} from "@semantik-tech/adapters-shared";
+} from "@checkrail-tech/adapters-shared";
 
 /** One MCP server in `opencode.json` (https://opencode.ai/docs/mcp-servers/, schema https://opencode.ai/config.json). */
 type OpenCodeServerEntry = {

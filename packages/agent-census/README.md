@@ -149,5 +149,5 @@ through, please open an issue describing its shape, not its value.
 MIT. The bundled third-party dependencies and their licences are listed in
 `dist/THIRD-PARTY-NOTICES.txt`.
 
-Built by the team behind [Semantik](https://semantik.tech), which manages approved
+Built by the team behind [CheckRail](https://checkrail.ai), which manages approved
 MCP servers and skills across a company's machines.

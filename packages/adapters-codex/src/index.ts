@@ -10,7 +10,7 @@ import {
   type NativePathsContent,
   type RenderContext,
   type WritePlan,
-} from "@semantik-tech/adapters-shared";
+} from "@checkrail-tech/adapters-shared";
 import { parseCodexConfig } from "./parse.js";
 import { patchCodexConfigToml } from "./render.js";
 

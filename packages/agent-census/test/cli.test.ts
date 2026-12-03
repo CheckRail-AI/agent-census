@@ -295,7 +295,7 @@ test("bundle: single file, no workspace or network imports, runs under node", as
   const imports = [...source.matchAll(/(?:from|import)\s*\(?\s*"([^"]+)"/g)].map((m) => m[1]);
   const allowed = new Set(["node:fs", "node:fs/promises", "node:os", "node:path", "node:url", "node:util"]);
   assert.deepEqual([...new Set(imports)].filter((m) => !allowed.has(m)), []);
-  assert.doesNotMatch(source, /@semantik-tech\//);
+  assert.doesNotMatch(source, /@checkrail-tech\//);
   assert.doesNotMatch(source, /\brequire\(|\bfetch\(|XMLHttpRequest|WebSocket/);
   assert.match(await readFile(join(outDir, "THIRD-PARTY-NOTICES.txt"), "utf8"), /toml-eslint-parser/);
 

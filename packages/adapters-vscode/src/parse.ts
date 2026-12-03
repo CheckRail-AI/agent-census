@@ -1,4 +1,4 @@
-import type { McpServerFragment } from "@semantik-tech/adapters-shared";
+import type { McpServerFragment } from "@checkrail-tech/adapters-shared";
 
 interface VscodeMcpFile {
   servers?: Record<string, unknown>;

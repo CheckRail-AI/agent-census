@@ -11,7 +11,7 @@ import {
   type ClientTargetAdapter,
   type RenderContext,
   type WritePlan,
-} from "@semantik-tech/adapters-shared";
+} from "@checkrail-tech/adapters-shared";
 import { parseCursorMcp } from "./parse.js";
 import { renderCursorMcp } from "./render.js";
 

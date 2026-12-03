@@ -1,5 +1,5 @@
 {
-  "name": "@semantik-tech/manifest-schema",
+  "name": "@checkrail-tech/manifest-schema",
   "version": "0.1.0",
   "private": true,
   "type": "module",

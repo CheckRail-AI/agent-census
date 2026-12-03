@@ -11,7 +11,7 @@ import {
   type NativePathsContent,
   type RenderContext,
   type WritePlan,
-} from "@semantik-tech/adapters-shared";
+} from "@checkrail-tech/adapters-shared";
 
 /** One `mcpServers` entry in Antigravity's `mcp_config.json` (https://antigravity.google/docs/mcp). */
 type AntigravityServerEntry = {

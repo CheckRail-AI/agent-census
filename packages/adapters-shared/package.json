@@ -1,5 +1,5 @@
 {
-  "name": "@semantik-tech/adapters-shared",
+  "name": "@checkrail-tech/adapters-shared",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,6 +10,6 @@
     "./spike/*": "./spike/*.ts"
   },
   "dependencies": {
-    "@semantik-tech/manifest-schema": "0.1.0"
+    "@checkrail-tech/manifest-schema": "0.1.0"
   }
 }
