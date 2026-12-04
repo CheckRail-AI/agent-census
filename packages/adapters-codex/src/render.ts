@@ -1,6 +1,6 @@
 import type { AST } from "toml-eslint-parser";
 import { getStaticTOMLValue, parseTOML } from "toml-eslint-parser";
-import type { McpServerFragment } from "@semantik-tech/adapters-shared";
+import type { McpServerFragment } from "@checkrail-tech/adapters-shared";
 
 function tomlString(value: string): string {
   return JSON.stringify(value);

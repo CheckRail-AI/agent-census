@@ -1,4 +1,4 @@
-# @semantik-tech/adapters-cursor
+# @checkrail-tech/adapters-cursor
 
 Pure adapter for **Cursor** global MCP config and SkillPacks.
 
@@ -12,7 +12,7 @@ Pure adapter for **Cursor** global MCP config and SkillPacks.
 ## Usage
 
 ```typescript
-import { cursorAdapter } from "@semantik-tech/adapters-cursor";
+import { cursorAdapter } from "@checkrail-tech/adapters-cursor";
 
 const fragments = cursorAdapter.parseMcpServers({
   ...nativePaths("cursor", "macos"),

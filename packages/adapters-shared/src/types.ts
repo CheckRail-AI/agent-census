@@ -1,4 +1,4 @@
-import type { ClientTarget, McpServer } from "@semantik-tech/manifest-schema";
+import type { ClientTarget, McpServer } from "@checkrail-tech/manifest-schema";
 
 export type { ClientTarget };
 

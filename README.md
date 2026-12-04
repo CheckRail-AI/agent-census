@@ -174,7 +174,7 @@ touch your real configuration.
 
 ## Related
 
-`agent-census` reports what is installed on one machine. [Semantik](https://semantik.tech)
+`agent-census` reports what is installed on one machine. [CheckRail](https://checkrail.ai)
 is the control plane for deciding what should be: distributing an approved set of
 MCP servers and skills across a company's laptops, and showing where reality has
 drifted from it.

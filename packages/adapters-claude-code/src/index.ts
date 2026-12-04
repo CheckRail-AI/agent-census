@@ -11,7 +11,7 @@ import {
   type NativePathsContent,
   type RenderContext,
   type WritePlan,
-} from "@semantik-tech/adapters-shared";
+} from "@checkrail-tech/adapters-shared";
 import { parseClaudeJsonRoot } from "./parse.js";
 import { renderClaudeJsonManaged } from "./render.js";
 

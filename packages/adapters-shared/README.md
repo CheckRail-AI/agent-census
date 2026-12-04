@@ -1,4 +1,4 @@
-# @semantik-tech/adapters-shared
+# @checkrail-tech/adapters-shared
 
 Shared types and helpers for platform adapters (Task 04).
 

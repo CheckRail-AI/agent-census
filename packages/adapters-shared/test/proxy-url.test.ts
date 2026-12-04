@@ -106,7 +106,7 @@ test("applyProxyToFragment rewrites http url", () => {
 test("applyProxyToFragment keeps the direct url for proxy: false remote servers only", () => {
   const ctx = { proxyMode: "local_proxy", orgSlug: "acme", localProxyPort: 9123 } as const;
   const direct: McpServerFragment = {
-    id: "semantik",
+    id: "checkrail",
     transport: "http",
     url: "https://api.example.com/v1/mcp",
     proxy: false,
