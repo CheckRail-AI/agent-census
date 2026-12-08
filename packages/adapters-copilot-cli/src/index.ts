@@ -11,7 +11,7 @@ import {
   type NativePathsContent,
   type RenderContext,
   type WritePlan,
-} from "@checkrail-tech/adapters-shared";
+} from "@checkrail-ai/adapters-shared";
 import { parseCopilotMcpConfig } from "./parse.js";
 import { renderCopilotMcpConfig } from "./render.js";
 

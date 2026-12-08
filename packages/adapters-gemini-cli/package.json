@@ -1,5 +1,5 @@
 {
-  "name": "@checkrail-tech/adapters-gemini-cli",
+  "name": "@checkrail-ai/adapters-gemini-cli",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@checkrail-tech/adapters-shared": "0.1.0",
-    "@checkrail-tech/manifest-schema": "0.1.0"
+    "@checkrail-ai/adapters-shared": "0.1.0",
+    "@checkrail-ai/manifest-schema": "0.1.0"
   }
 }

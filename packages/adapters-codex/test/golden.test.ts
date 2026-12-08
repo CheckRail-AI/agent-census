@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { getStaticTOMLValue, parseTOML } from "toml-eslint-parser";
-import { nativePaths } from "@checkrail-tech/adapters-shared";
+import { nativePaths } from "@checkrail-ai/adapters-shared";
 import {
   coreMcpFields,
   loadFixtureText,
@@ -11,7 +11,7 @@ import {
   DEMO_PACK_ROOT,
   DIRECT_URL,
   PROXY_CASES,
-} from "@checkrail-tech/adapters-shared/test/helpers.js";
+} from "@checkrail-ai/adapters-shared/test/helpers.js";
 import {
   codexAdapter,
   parseCodexConfig,

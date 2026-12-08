@@ -51,16 +51,16 @@
     "prepublishOnly": "npm run test && npm run build"
   },
   "devDependencies": {
-    "@checkrail-tech/adapters-claude-code": "*",
-    "@checkrail-tech/adapters-codex": "*",
-    "@checkrail-tech/adapters-copilot-cli": "*",
-    "@checkrail-tech/adapters-cursor": "*",
-    "@checkrail-tech/adapters-antigravity": "*",
-    "@checkrail-tech/adapters-gemini-cli": "*",
-    "@checkrail-tech/adapters-opencode": "*",
-    "@checkrail-tech/adapters-shared": "*",
-    "@checkrail-tech/adapters-vscode": "*",
-    "@checkrail-tech/manifest-schema": "*",
+    "@checkrail-ai/adapters-claude-code": "*",
+    "@checkrail-ai/adapters-codex": "*",
+    "@checkrail-ai/adapters-copilot-cli": "*",
+    "@checkrail-ai/adapters-cursor": "*",
+    "@checkrail-ai/adapters-antigravity": "*",
+    "@checkrail-ai/adapters-gemini-cli": "*",
+    "@checkrail-ai/adapters-opencode": "*",
+    "@checkrail-ai/adapters-shared": "*",
+    "@checkrail-ai/adapters-vscode": "*",
+    "@checkrail-ai/manifest-schema": "*",
     "toml-eslint-parser": "1.0.3"
   }
 }

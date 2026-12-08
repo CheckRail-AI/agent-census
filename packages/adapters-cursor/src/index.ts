@@ -11,7 +11,7 @@ import {
   type ClientTargetAdapter,
   type RenderContext,
   type WritePlan,
-} from "@checkrail-tech/adapters-shared";
+} from "@checkrail-ai/adapters-shared";
 import { parseCursorMcp } from "./parse.js";
 import { renderCursorMcp } from "./render.js";
 

@@ -1,4 +1,4 @@
-import type { McpServerFragment } from "@checkrail-tech/adapters-shared";
+import type { McpServerFragment } from "@checkrail-ai/adapters-shared";
 
 interface CursorMcpFile {
   mcpServers?: Record<string, unknown>;

@@ -2,14 +2,14 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join, relative, resolve, sep } from "node:path";
 import { getStaticTOMLValue, parseTOML } from "toml-eslint-parser";
-import { claudeCodeAdapter } from "@checkrail-tech/adapters-claude-code";
-import { codexAdapter } from "@checkrail-tech/adapters-codex";
-import { copilotCliAdapter } from "@checkrail-tech/adapters-copilot-cli";
-import { cursorAdapter } from "@checkrail-tech/adapters-cursor";
-import { antigravityAdapter } from "@checkrail-tech/adapters-antigravity";
-import { geminiCliAdapter } from "@checkrail-tech/adapters-gemini-cli";
-import { opencodeAdapter } from "@checkrail-tech/adapters-opencode";
-import { vscodeAdapter } from "@checkrail-tech/adapters-vscode";
+import { claudeCodeAdapter } from "@checkrail-ai/adapters-claude-code";
+import { codexAdapter } from "@checkrail-ai/adapters-codex";
+import { copilotCliAdapter } from "@checkrail-ai/adapters-copilot-cli";
+import { cursorAdapter } from "@checkrail-ai/adapters-cursor";
+import { antigravityAdapter } from "@checkrail-ai/adapters-antigravity";
+import { geminiCliAdapter } from "@checkrail-ai/adapters-gemini-cli";
+import { opencodeAdapter } from "@checkrail-ai/adapters-opencode";
+import { vscodeAdapter } from "@checkrail-ai/adapters-vscode";
 import {
   nativePaths,
   parseJsonc,
@@ -17,8 +17,8 @@ import {
   type ClientTargetAdapter,
   type McpServerFragment,
   type TargetOs,
-} from "@checkrail-tech/adapters-shared";
-import { CLIENT_TARGET_IDS, type ClientTarget } from "@checkrail-tech/manifest-schema/client-targets";
+} from "@checkrail-ai/adapters-shared";
+import { CLIENT_TARGET_IDS, type ClientTarget } from "@checkrail-ai/manifest-schema/client-targets";
 import { redactArgs, redactArg, redactHeaders, redactUrl } from "./redact.js";
 
 /**

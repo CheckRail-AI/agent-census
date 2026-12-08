@@ -1,4 +1,4 @@
-import type { ClientTarget, McpServer } from "@checkrail-tech/manifest-schema";
+import type { ClientTarget, McpServer } from "@checkrail-ai/manifest-schema";
 
 export type { ClientTarget };
 
