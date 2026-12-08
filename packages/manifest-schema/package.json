@@ -1,5 +1,5 @@
 {
-  "name": "@checkrail-tech/manifest-schema",
+  "name": "@checkrail-ai/manifest-schema",
   "version": "0.1.0",
   "private": true,
   "type": "module",

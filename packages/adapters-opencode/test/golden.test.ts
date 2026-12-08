@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import { nativePaths, parseJsonc, stableStringify } from "@checkrail-tech/adapters-shared";
+import { nativePaths, parseJsonc, stableStringify } from "@checkrail-ai/adapters-shared";
 import {
   fixturePath,
   loadFixtureText,
@@ -10,7 +10,7 @@ import {
   DEMO_PACK_ROOT,
   DIRECT_URL,
   PROXY_CASES,
-} from "@checkrail-tech/adapters-shared/test/helpers.js";
+} from "@checkrail-ai/adapters-shared/test/helpers.js";
 import { opencodeAdapter, parseOpenCodeConfig, renderOpenCodeConfig } from "../src/index.js";
 
 const OSS = ["macos", "windows"] as const;

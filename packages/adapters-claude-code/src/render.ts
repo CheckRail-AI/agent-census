@@ -1,4 +1,4 @@
-import type { McpServerFragment } from "@checkrail-tech/adapters-shared";
+import type { McpServerFragment } from "@checkrail-ai/adapters-shared";
 
 export function renderClaudeMcpServers(
   fragments: McpServerFragment[],

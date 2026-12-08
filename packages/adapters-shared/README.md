@@ -1,4 +1,4 @@
-# @checkrail-tech/adapters-shared
+# @checkrail-ai/adapters-shared
 
 Shared types and helpers for platform adapters (Task 04).
 
