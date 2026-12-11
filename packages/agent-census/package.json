@@ -21,13 +21,13 @@
   ],
   "license": "MIT",
   "author": "JAyokunle Enterprise UG",
-  "homepage": "https://github.com/jayokunle/agent-census#readme",
+  "homepage": "https://github.com/CheckRail-AI/agent-census#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jayokunle/agent-census.git"
+    "url": "git+https://github.com/CheckRail-AI/agent-census.git"
   },
   "bugs": {
-    "url": "https://github.com/jayokunle/agent-census/issues"
+    "url": "https://github.com/CheckRail-AI/agent-census/issues"
   },
   "type": "module",
   "engines": {
