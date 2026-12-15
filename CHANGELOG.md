@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/CheckRail-AI/agent-census/compare/v0.2.0...v0.2.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **adapters:** harden parsers, Codex TOML rendering, and skill-pack paths ([fff6d4e](https://github.com/CheckRail-AI/agent-census/commit/fff6d4e203cde583bb4900d7b90e75c0ccfd013c))
+* **adapters:** harden parsers, Codex TOML rendering, and skill-pack paths ([2c63048](https://github.com/CheckRail-AI/agent-census/commit/2c63048b3c4b6d06f60c8579a9c0cacfba3ad18a))
+
 ## [0.2.0](https://github.com/CheckRail-AI/agent-census/compare/v0.1.1...v0.2.0) (2026-12-11)
 
 
