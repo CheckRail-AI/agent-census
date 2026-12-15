@@ -41,3 +41,48 @@ test("materializeSkillPackWritePlan emits demo-pack tree", async () => {
   assert.ok(plan.files.some((f) => f.path.includes(join("scripts", "noop.sh"))));
   assert.equal(plan.files.every((f) => f.strategy === "replace"), true);
 });
+
+test("materializeSkillPackWritePlan rejects traversal, absolute, drive-letter, and control-char paths", () => {
+  const paths = nativePaths("cursor", "macos");
+  const ctx = { proxyMode: "cloud_gateway" as const, orgSlug: "acme" };
+
+  for (const badSlug of ["", ".", "..", "../escape", "a/b", "a\\b", "C:evil", "bad\0slug", "bad\nslug", "trail."]) {
+    assert.throws(
+      () =>
+        materializeSkillPackWritePlan(
+          paths,
+          { slug: badSlug, skillPackId: "id", version: 1, files: { "SKILL.md": "ok" } },
+          ctx,
+        ),
+      /Unsafe skill pack slug/,
+      `expected slug ${JSON.stringify(badSlug)} to throw`,
+    );
+  }
+
+  for (const badFile of [
+    "",
+    "../outside.txt",
+    "a/../../outside.txt",
+    "..\\outside.txt",
+    "/etc/passwd",
+    "\\Windows\\System32\\x",
+    "C:\\evil.txt",
+    "C:evil.txt",
+    "sub/file\0.md",
+    "sub/file\n.md",
+    "./SKILL.md",
+    "sub/",
+    "sub//SKILL.md",
+  ]) {
+    assert.throws(
+      () =>
+        materializeSkillPackWritePlan(
+          paths,
+          { slug: "safe-pack", skillPackId: "id", version: 1, files: { [badFile]: "x" } },
+          ctx,
+        ),
+      /Unsafe skill pack file path|escapes destination root/,
+      `expected file path ${JSON.stringify(badFile)} to throw`,
+    );
+  }
+});

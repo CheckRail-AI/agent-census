@@ -16,10 +16,11 @@ type CursorServerEntry = {
 };
 
 export function parseCursorMcp(native: CursorMcpFile): McpServerFragment[] {
-  const servers = native.mcpServers ?? {};
-  return Object.entries(servers).map(([id, entry]) =>
-    fragmentFromCursor(id, entry as CursorServerEntry),
-  );
+  const servers = native?.mcpServers;
+  if (!servers || typeof servers !== "object" || Array.isArray(servers)) return [];
+  return Object.entries(servers)
+    .filter(([, entry]) => entry !== null && typeof entry === "object" && !Array.isArray(entry))
+    .map(([id, entry]) => fragmentFromCursor(id, entry as CursorServerEntry));
 }
 
 function fragmentFromCursor(id: string, entry: CursorServerEntry): McpServerFragment {

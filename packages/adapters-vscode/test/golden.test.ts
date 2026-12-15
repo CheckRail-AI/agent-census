@@ -109,3 +109,18 @@ test("vscode: materializeSkillPack demo-pack", async () => {
   );
   assert.ok(plan.files.some((f) => f.path.includes(join(".copilot", "skills", "demo-pack", "SKILL.md"))));
 });
+
+test("vscode: parser ignores null and non-object server entries", () => {
+  const fragments = vscodeAdapter.parseMcpServers({
+    ...nativePaths("vscode", "macos"),
+    mcpConfig: {
+      servers: {
+        badNull: null,
+        badStr: "oops",
+        badArr: [1, 2],
+        good: { url: "https://mcp.example/ok" },
+      },
+    },
+  });
+  assert.deepEqual(fragments.map((f) => f.id), ["good"]);
+});

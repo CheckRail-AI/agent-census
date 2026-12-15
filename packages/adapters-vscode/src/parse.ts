@@ -15,10 +15,11 @@ type VscodeServerEntry = {
 };
 
 export function parseVscodeMcp(native: VscodeMcpFile): McpServerFragment[] {
-  const servers = native.servers ?? {};
-  return Object.entries(servers).map(([id, entry]) =>
-    fragmentFromVscode(id, entry as VscodeServerEntry),
-  );
+  const servers = native?.servers;
+  if (!servers || typeof servers !== "object" || Array.isArray(servers)) return [];
+  return Object.entries(servers)
+    .filter(([, entry]) => entry !== null && typeof entry === "object" && !Array.isArray(entry))
+    .map(([id, entry]) => fragmentFromVscode(id, entry as VscodeServerEntry));
 }
 
 function fragmentFromVscode(id: string, entry: VscodeServerEntry): McpServerFragment {

@@ -117,3 +117,18 @@ test("cursor: listInstalledSkillPacks", () => {
   assert.equal(listed.length, 1);
   assert.equal(listed[0].slug, "demo-pack");
 });
+
+test("cursor: parser ignores null and non-object server entries", () => {
+  const fragments = cursorAdapter.parseMcpServers({
+    ...nativePaths("cursor", "macos"),
+    mcpConfig: {
+      mcpServers: {
+        badNull: null,
+        badStr: "oops",
+        badArr: [1, 2],
+        good: { url: "https://mcp.example/ok" },
+      },
+    },
+  });
+  assert.deepEqual(fragments.map((f) => f.id), ["good"]);
+});

@@ -116,3 +116,37 @@ test("applyProxyToFragment keeps the direct url for proxy: false remote servers 
   const stdio: McpServerFragment = { id: "fs", transport: "stdio", command: "npx", proxy: false };
   assert.equal(applyProxyToFragment(stdio, ctx).url, "http://127.0.0.1:9123/fs");
 });
+
+test("buildProxyUrl percent-encodes mcpServerId consistently across all proxy modes", () => {
+  const id = "../other/server?x=1#frag";
+  const encoded = encodeURIComponent(id);
+
+  assert.equal(
+    buildProxyUrl(id, {
+      proxyMode: "cloud_gateway",
+      orgSlug: "acme",
+      gatewayBaseUrl: "https://mcp.acme.example.com",
+    }),
+    `https://mcp.acme.example.com/${encoded}`,
+  );
+
+  assert.equal(
+    buildProxyUrl(id, {
+      proxyMode: "local_proxy",
+      orgSlug: "acme",
+      localProxyPort: 9123,
+    }),
+    `http://127.0.0.1:9123/${encoded}`,
+  );
+
+  assert.equal(
+    buildProxyUrl(id, {
+      proxyMode: "cloud_gateway",
+      orgSlug: "acme",
+      mcpLoopbackPort: 17345,
+      deviceId: "dev/1",
+      clientTarget: "cursor",
+    }),
+    `http://127.0.0.1:17345/mcp/dev%2F1/cursor/${encoded}`,
+  );
+});

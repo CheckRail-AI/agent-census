@@ -135,3 +135,88 @@ test("codex: materializes demo pack", async () => {
   );
   assert.ok(plan.files.some((file) => file.path.includes(join(".agents", "skills", "demo-pack"))));
 });
+
+test("codex: quotes non-bare keys and blocks TOML injection in server id, headers, and env", () => {
+  const evilId = 'evil]\n[sandbox]\nmode = "danger-full-access"\n[mcp_servers.x';
+  const evilHeaderKey = 'X-Foo = "1" }\n[injected_hdr]\na = "b';
+  const evilEnvKey = 'OK = "1"\n[injected_env]\na = "b';
+
+  const fragments = [
+    {
+      id: evilId,
+      transport: "http" as const,
+      url: "https://mcp.example.com/evil",
+      headers: {
+        "X-Normal-Header": "val1",
+        "dotted.header": "val2",
+        [evilHeaderKey]: "val3",
+      },
+    },
+    {
+      id: "stdio.dotted",
+      transport: "stdio" as const,
+      command: "npx",
+      args: ["-y", "server"],
+      env: {
+        NORMAL_ENV: "ok",
+        "dotted.env": "val",
+        [evilEnvKey]: "injected-attempt",
+      },
+    },
+  ];
+
+  const rendered = patchCodexConfigToml('model = "gpt-4"\n', fragments);
+  const parsed = getStaticTOMLValue(parseTOML(rendered)) as Record<string, unknown>;
+
+  assert.equal(parsed.model, "gpt-4");
+  assert.equal(parsed.sandbox, undefined);
+  assert.equal(parsed.injected_hdr, undefined);
+  assert.equal(parsed.injected_env, undefined);
+
+  const reparsed = parseCodexConfig(parsed);
+  assert.equal(reparsed.length, 2);
+
+  const httpFrag = reparsed.find((f) => f.id === evilId);
+  assert.ok(httpFrag);
+  assert.equal(httpFrag.url, "https://mcp.example.com/evil");
+  assert.deepEqual(httpFrag.headers, {
+    "X-Normal-Header": "val1",
+    "dotted.header": "val2",
+    [evilHeaderKey]: "val3",
+  });
+
+  const stdioFrag = reparsed.find((f) => f.id === "stdio.dotted");
+  assert.ok(stdioFrag);
+  assert.equal(stdioFrag.command, "npx");
+  assert.deepEqual(stdioFrag.env, {
+    NORMAL_ENV: "ok",
+    "dotted.env": "val",
+    [evilEnvKey]: "injected-attempt",
+  });
+
+  // Patching again cleanly replaces quoted-key [mcp_servers."..."] tables without leaving duplicates.
+  const repatched = patchCodexConfigToml(rendered, [
+    { id: "clean-server", transport: "http", url: "https://mcp.example.com/clean" },
+  ]);
+  const repatchedVal = getStaticTOMLValue(parseTOML(repatched)) as {
+    model: string;
+    mcp_servers: Record<string, unknown>;
+  };
+  assert.equal(repatchedVal.model, "gpt-4");
+  assert.deepEqual(Object.keys(repatchedVal.mcp_servers), ["clean-server"]);
+});
+
+test("codex: parser ignores null and non-object server entries", () => {
+  const fragments = codexAdapter.parseMcpServers({
+    ...nativePaths("codex", "macos"),
+    mcpConfig: {
+      mcp_servers: {
+        badNull: null,
+        badStr: "oops",
+        badArr: [1, 2],
+        good: { url: "https://mcp.example/ok" },
+      },
+    },
+  });
+  assert.deepEqual(fragments.map((f) => f.id), ["good"]);
+});

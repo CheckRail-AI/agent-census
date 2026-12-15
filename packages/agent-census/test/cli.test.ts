@@ -184,14 +184,22 @@ test("malformed JSON config is skipped with a warning; other clients still repor
   assert.equal(client(report, "claude-code").mcpServers.length, 2);
 });
 
-test("valid JSON with an unexpected server shape warns instead of crashing", async () => {
+test("valid JSON with an unexpected server shape skips bad entries instead of crashing", async () => {
   const home = await fixtureHome(["codex"]);
-  await place(home, [".cursor", "mcp.json"], JSON.stringify({ mcpServers: { broken: null } }));
-  const { code, stdout, stderr } = await cli(["--home", home, "--json"]);
+  await place(
+    home,
+    [".cursor", "mcp.json"],
+    JSON.stringify({ mcpServers: { broken: null, badStr: "oops", fine: { command: "npx" } } }),
+  );
+  const { code, stdout } = await cli(["--home", home, "--json"]);
   assert.equal(code, 0);
-  assert.match(stderr, /mcp\.json: unexpected MCP server layout; skipped/);
   const report = JSON.parse(stdout) as InventoryReport;
-  assert.equal(client(report, "cursor").present, true);
+  const cursor = client(report, "cursor");
+  assert.equal(cursor.present, true);
+  assert.deepEqual(
+    cursor.mcpServers.map((s) => s.id),
+    ["fine"],
+  );
   assert.equal(client(report, "codex").mcpServers.length, 2);
 
   // One odd server must not hide its siblings.

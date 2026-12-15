@@ -221,7 +221,7 @@ function parseServers(
     }
     return servers;
   } catch {
-    // Valid JSON, unexpected shape (e.g. a server entry that is null).
+    // Valid JSON, unexpected shape that an adapter could not parse.
     warnings.push(`${configPath}: unexpected MCP server layout; skipped`);
     return [];
   }
