@@ -43,7 +43,11 @@ const EXTRA_KEYS = [
 ] as const;
 
 export function parseAntigravityConfig(native: AntigravityConfig): McpServerFragment[] {
-  return Object.entries(native.mcpServers ?? {}).map(([id, entry]) => {
+  const servers = native?.mcpServers;
+  if (!servers || typeof servers !== "object" || Array.isArray(servers)) return [];
+  return Object.entries(servers)
+    .filter(([, entry]) => entry !== null && typeof entry === "object" && !Array.isArray(entry))
+    .map(([id, entry]) => {
     const nativeExtras: Record<string, unknown> = {};
     for (const key of EXTRA_KEYS) if (entry[key] !== undefined) nativeExtras[key] = entry[key];
     const url = entry.serverUrl ?? entry.url;

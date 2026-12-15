@@ -18,9 +18,11 @@ interface GeminiSettings {
 }
 
 export function parseGeminiSettings(native: GeminiSettings): McpServerFragment[] {
-  return Object.entries(native.mcpServers ?? {}).map(([id, entry]) =>
-    fragmentFromGemini(id, entry),
-  );
+  const servers = native?.mcpServers;
+  if (!servers || typeof servers !== "object" || Array.isArray(servers)) return [];
+  return Object.entries(servers)
+    .filter(([, entry]) => entry !== null && typeof entry === "object" && !Array.isArray(entry))
+    .map(([id, entry]) => fragmentFromGemini(id, entry));
 }
 
 function fragmentFromGemini(id: string, entry: GeminiServerEntry): McpServerFragment {

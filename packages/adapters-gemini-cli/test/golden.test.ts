@@ -114,3 +114,18 @@ test("gemini-cli: materializes demo pack", async () => {
   );
   assert.ok(plan.files.some((file) => file.path.includes(join(".gemini", "skills", "demo-pack"))));
 });
+
+test("gemini-cli: parser ignores null and non-object server entries", () => {
+  const fragments = geminiCliAdapter.parseMcpServers({
+    ...nativePaths("gemini-cli", "macos"),
+    mcpConfig: {
+      mcpServers: {
+        badNull: null,
+        badStr: "oops",
+        badArr: [1, 2],
+        good: { httpUrl: "https://mcp.example/ok" },
+      },
+    },
+  });
+  assert.deepEqual(fragments.map((f) => f.id), ["good"]);
+});

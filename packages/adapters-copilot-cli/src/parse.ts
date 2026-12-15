@@ -14,9 +14,10 @@ type CopilotServerEntry = {
 export function parseCopilotMcpServers(
   mcpServers: Record<string, unknown>,
 ): McpServerFragment[] {
-  return Object.entries(mcpServers).map(([id, entry]) =>
-    fragmentFromCopilot(id, entry as CopilotServerEntry),
-  );
+  if (!mcpServers || typeof mcpServers !== "object" || Array.isArray(mcpServers)) return [];
+  return Object.entries(mcpServers)
+    .filter(([, entry]) => entry !== null && typeof entry === "object" && !Array.isArray(entry))
+    .map(([id, entry]) => fragmentFromCopilot(id, entry as CopilotServerEntry));
 }
 
 function fragmentFromCopilot(id: string, entry: CopilotServerEntry): McpServerFragment {
@@ -46,7 +47,7 @@ function fragmentFromCopilot(id: string, entry: CopilotServerEntry): McpServerFr
 }
 
 export function parseCopilotMcpConfig(doc: Record<string, unknown>): McpServerFragment[] {
-  const top = doc.mcpServers;
+  const top = doc && typeof doc === "object" && !Array.isArray(doc) ? doc.mcpServers : undefined;
   if (top && typeof top === "object" && !Array.isArray(top)) {
     return parseCopilotMcpServers(top as Record<string, unknown>);
   }

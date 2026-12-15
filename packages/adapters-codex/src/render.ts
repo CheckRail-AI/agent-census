@@ -3,7 +3,11 @@ import { getStaticTOMLValue, parseTOML } from "toml-eslint-parser";
 import type { McpServerFragment } from "@checkrail-ai/adapters-shared";
 
 function tomlString(value: string): string {
-  return JSON.stringify(value);
+  return JSON.stringify(value).replace(/\x7f/g, "\\u007f");
+}
+
+function tomlKey(key: string): string {
+  return /^[A-Za-z0-9_-]+$/.test(key) ? key : tomlString(key);
 }
 
 function tomlArray(values: string[]): string {
@@ -11,12 +15,13 @@ function tomlArray(values: string[]): string {
 }
 
 function renderServerBlock(id: string, fragment: McpServerFragment): string {
-  const lines = [`[mcp_servers.${id}]`];
+  const safeId = tomlKey(id);
+  const lines = [`[mcp_servers.${safeId}]`];
   if (fragment.transport === "http" || fragment.transport === "sse") {
     lines.push(`url = ${tomlString(fragment.url ?? "")}`);
     if (fragment.headers && Object.keys(fragment.headers).length > 0) {
       const pairs = Object.entries(fragment.headers)
-        .map(([key, value]) => `${key} = ${tomlString(value)}`)
+        .map(([key, value]) => `${tomlKey(key)} = ${tomlString(value)}`)
         .join(", ");
       lines.push(`http_headers = { ${pairs} }`);
     }
@@ -32,9 +37,9 @@ function renderServerBlock(id: string, fragment: McpServerFragment): string {
   }
   if (fragment.env && Object.keys(fragment.env).length > 0) {
     lines.push("");
-    lines.push(`[mcp_servers.${id}.env]`);
+    lines.push(`[mcp_servers.${safeId}.env]`);
     for (const [key, value] of Object.entries(fragment.env)) {
-      lines.push(`${key} = ${tomlString(value)}`);
+      lines.push(`${tomlKey(key)} = ${tomlString(value)}`);
     }
   }
   return lines.join("\n");

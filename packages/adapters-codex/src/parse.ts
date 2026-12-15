@@ -12,9 +12,10 @@ type CodexServerEntry = {
 export function parseCodexMcpServers(
   mcpServers: Record<string, unknown>,
 ): McpServerFragment[] {
-  return Object.entries(mcpServers).map(([id, entry]) =>
-    fragmentFromCodex(id, entry as CodexServerEntry),
-  );
+  if (!mcpServers || typeof mcpServers !== "object" || Array.isArray(mcpServers)) return [];
+  return Object.entries(mcpServers)
+    .filter(([, entry]) => entry !== null && typeof entry === "object" && !Array.isArray(entry))
+    .map(([id, entry]) => fragmentFromCodex(id, entry as CodexServerEntry));
 }
 
 function fragmentFromCodex(id: string, entry: CodexServerEntry): McpServerFragment {
@@ -41,7 +42,7 @@ function fragmentFromCodex(id: string, entry: CodexServerEntry): McpServerFragme
 }
 
 export function parseCodexConfig(doc: Record<string, unknown>): McpServerFragment[] {
-  const servers = doc.mcp_servers;
+  const servers = doc && typeof doc === "object" && !Array.isArray(doc) ? doc.mcp_servers : undefined;
   if (servers && typeof servers === "object" && !Array.isArray(servers)) {
     return parseCodexMcpServers(servers as Record<string, unknown>);
   }

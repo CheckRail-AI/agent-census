@@ -121,3 +121,18 @@ test("claude-code: materializes demo pack", async () => {
   );
   assert.ok(plan.files.some((file) => file.path.includes(join(".claude", "skills", "demo-pack"))));
 });
+
+test("claude-code: parser ignores null and non-object server entries", () => {
+  const fragments = claudeCodeAdapter.parseMcpServers({
+    ...nativePaths("claude-code", "macos"),
+    mcpConfig: {
+      mcpServers: {
+        badNull: null,
+        badStr: "oops",
+        badArr: [1, 2],
+        good: { url: "https://mcp.example/ok" },
+      },
+    },
+  });
+  assert.deepEqual(fragments.map((f) => f.id), ["good"]);
+});

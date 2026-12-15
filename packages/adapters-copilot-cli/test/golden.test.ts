@@ -115,3 +115,18 @@ test("copilot-cli: materializes demo pack", async () => {
     plan.files.some((file) => file.path.includes(join(".copilot", "skills", "demo-pack"))),
   );
 });
+
+test("copilot-cli: parser ignores null and non-object server entries", () => {
+  const fragments = copilotCliAdapter.parseMcpServers({
+    ...nativePaths("copilot-cli", "macos"),
+    mcpConfig: {
+      mcpServers: {
+        badNull: null,
+        badStr: "oops",
+        badArr: [1, 2],
+        good: { url: "https://mcp.example/ok" },
+      },
+    },
+  });
+  assert.deepEqual(fragments.map((f) => f.id), ["good"]);
+});

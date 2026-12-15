@@ -69,3 +69,18 @@ test("antigravity: materializes demo pack into the shared skills folder", async 
   );
   assert.ok(plan.files.some((file) => file.path.includes(join(".gemini", "config", "skills", "demo-pack"))));
 });
+
+test("antigravity: parser ignores null and non-object server entries", () => {
+  const fragments = antigravityAdapter.parseMcpServers({
+    ...nativePaths("antigravity", "macos"),
+    mcpConfig: {
+      mcpServers: {
+        badNull: null,
+        badStr: "oops",
+        badArr: [1, 2],
+        good: { serverUrl: "https://mcp.example/ok" },
+      },
+    },
+  });
+  assert.deepEqual(fragments.map((f) => f.id), ["good"]);
+});
